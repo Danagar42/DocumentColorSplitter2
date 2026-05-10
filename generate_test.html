@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Генератор тестового PDF</title>
+    <script src="https://unpkg.com/pdf-lib/dist/pdf-lib.min.js"></script>
+</head>
+<body style="font-family: sans-serif; text-align: center; padding: 50px;">
+    <h2>Генерація тестового PDF...</h2>
+    <p>Зачекайте секунду, файл завантажиться автоматично.</p>
+
+    <script>
+        async function createTestPdf() {
+            const { PDFDocument, rgb } = PDFLib;
+            const pdfDoc = await PDFDocument.create();
+
+            // Сторінка 1: Чорно-біла (Текст)
+            const page1 = pdfDoc.addPage([500, 500]);
+            page1.drawText('Page 1: Black & White', { x: 50, y: 400, size: 30, color: rgb(0, 0, 0) });
+            page1.drawText('Some random text to simulate a document.', { x: 50, y: 350, size: 15, color: rgb(0, 0, 0) });
+
+            // Сторінка 2: Кольорова (Червоний квадрат)
+            const page2 = pdfDoc.addPage([500, 500]);
+            page2.drawText('Page 2: Color (Red Shape)', { x: 50, y: 400, size: 30, color: rgb(0, 0, 0) });
+            page2.drawRectangle({ x: 150, y: 150, width: 200, height: 150, color: rgb(1, 0, 0) });
+
+            // Сторінка 3: Чорно-біла (Сірий квадрат)
+            const page3 = pdfDoc.addPage([500, 500]);
+            page3.drawText('Page 3: Black & White (Grayscale)', { x: 50, y: 400, size: 25, color: rgb(0, 0, 0) });
+            page3.drawRectangle({ x: 150, y: 150, width: 200, height: 150, color: rgb(0.5, 0.5, 0.5) });
+
+            // Сторінка 4: Кольорова (Синій текст)
+            const page4 = pdfDoc.addPage([500, 500]);
+            page4.drawText('Page 4: Color (Blue Text)', { x: 50, y: 400, size: 30, color: rgb(0, 0, 1) });
+            
+            // Сторінка 5: Чорно-біла
+            const page5 = pdfDoc.addPage([500, 500]);
+            page5.drawText('Page 5: Black & White', { x: 50, y: 400, size: 30, color: rgb(0.2, 0.2, 0.2) });
+
+            // Збереження
+            const pdfBytes = await pdfDoc.save();
+            const blob = new Blob([pdfBytes], { type: 'application/pdf' });
+            const url = URL.createObjectURL(blob);
+            
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Test_Color_Split.pdf';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            
+            document.querySelector('h2').textContent = '✅ Тестовий PDF згенеровано!';
+            document.querySelector('p').textContent = 'Файл "Test_Color_Split.pdf" завантажено. Тепер ви можете протестувати його в нашому додатку.';
+        }
+
+        createTestPdf();
+    </script>
+</body>
+</html>

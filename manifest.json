@@ -1,0 +1,17 @@
+{
+    "name": "PDF Color Splitter",
+    "short_name": "PDF Splitter",
+    "description": "Швидкий інструмент для розділення PDF на кольорові та чорно-білі сторінки.",
+    "start_url": "./index.html",
+    "display": "standalone",
+    "background_color": "#0f1115",
+    "theme_color": "#6366f1",
+    "icons": [
+        {
+            "src": "icon.svg",
+            "sizes": "512x512",
+            "type": "image/svg+xml",
+            "purpose": "any maskable"
+        }
+    ]
+}
